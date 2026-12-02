@@ -25,6 +25,8 @@
   # and runs on Proton 10.0-4 (verified working setup).
   programs.steam = {
     enable = true;
+    # GE-Proton as an additional compatibility tool in Steam
+    extraCompatPackages = [ pkgs.proton-ge-bin ];
     fontPackages = with pkgs; [
       noto-fonts
       noto-fonts-cjk-sans
