@@ -16,6 +16,9 @@
     # Desktop app
     postman
 
+    # Powershell
+    powershell
+
     # Visual Studio Code
     vscode
   ];
