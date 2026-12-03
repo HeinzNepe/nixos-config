@@ -1,4 +1,4 @@
-{ inputs, pkgs, pkgs-stable, ... }:
+{ inputs, pkgs, ... }:
 
 {
   # Add virtualbox to system environment

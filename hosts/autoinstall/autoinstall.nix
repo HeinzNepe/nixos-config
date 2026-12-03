@@ -14,6 +14,9 @@
   boot.loader.grub.useOSProber = false; # Optional, for dual-boot
   boot.loader.systemd-boot.enable = false;
 
+  # Adopt the 26.11 default for fresh installs (safer ZFS root import)
+  boot.zfs.forceImportRoot = false;
+
   # Enable flakes and nix-command for advanced Nix features
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 

@@ -52,9 +52,11 @@
   # Enable Avahi for mDNS/Bonjour discovery (required for AirPlay)
   services.avahi = {
     enable = true;
-    publish.enable = true;
-    publish.userServices = true;
-    allowInterfaces = [ "wlp0s20f3" ];
+    settings = {
+      server.allow-interfaces = [ "wlp0s20f3" ];
+      publish.disable-user-service-publishing = false;
+      publish.publish-addresses = true;
+    };
   };
 
   # Systemd services: nqptp for AirPlay 2 timing, shairport-sync for AirPlay audio

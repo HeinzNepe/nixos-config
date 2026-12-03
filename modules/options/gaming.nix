@@ -1,12 +1,10 @@
-{ inputs, pkgs, pkgs-stable, ... }:
+{ inputs, pkgs, ... }:
 
 {
   # Add gaming related packages to system environment
   environment.systemPackages = [
-    # From stable channel
-    pkgs-stable.modrinth-app
+    pkgs.modrinth-app
 
-    # From unstable channel
     pkgs.tetrio-desktop
 
     # Add Java JDK for minecraft

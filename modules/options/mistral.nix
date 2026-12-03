@@ -1,4 +1,4 @@
-{ inputs, pkgs, pkgs-stable, ... }:
+{ inputs, pkgs, ... }:
 
 {
   # Mistral related packages to system environment

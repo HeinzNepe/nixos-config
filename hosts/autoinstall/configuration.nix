@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs-stable, vars, ... }:
+{ config, pkgs, vars, ... }:
 
 {
   imports = [

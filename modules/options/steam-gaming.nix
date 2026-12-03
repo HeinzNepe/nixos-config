@@ -1,4 +1,4 @@
-{ inputs, pkgs, pkgs-stable, ... }:
+{ inputs, pkgs, ... }:
 
 {
     # Add gaming related packages to system environment

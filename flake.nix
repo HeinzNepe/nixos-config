@@ -4,10 +4,7 @@
   # Define the inputs used for the flake
   inputs = {
     # Add nixpkgs input under the unstable channel
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-
-    # Add nixpkgs-stable input for stable packages
-    nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
 
     # Add nixos-hardware for hardware-specific modules, especially useful for Raspberry Pi configurations
     nixos-hardware = {
@@ -66,7 +63,7 @@
 
   # Define the NixOS configurations for different hosts
   # Each host has its own configuration.nix file that imports common modules and defines host-specific settings
-  outputs = { self, nixpkgs, nixpkgs-stable, lanzaboote, nix-minecraft, home-manager, plasma-manager, disko, sops-nix, nixos-hardware, mistral-vibe, ... }@inputs:
+  outputs = { self, nixpkgs, lanzaboote, nix-minecraft, home-manager, plasma-manager, disko, sops-nix, nixos-hardware, mistral-vibe, ... }@inputs:
     let
       # Import the variables from vars.nix
       vars = import ./vars.nix;
@@ -74,19 +71,12 @@
       # Define a helper function to create NixOS configurations for each host
       # NOTE: system must be explicit for correctness
       mkNixOSConfig = system: path: extraModules:
-        let
-          pkgs-stable-import = import nixpkgs-stable {
-            inherit system;
-            config.allowUnfree = true; # Ensures unfree packages can be used in stable nixpkgs
-          };
-        in
         nixpkgs.lib.nixosSystem {
           inherit system;
 
-          # Pass inputs, vars, AND pkgs-stable to all modules
+          # Pass inputs and vars to all modules
           specialArgs = {
             inherit inputs vars;
-            pkgs-stable = pkgs-stable-import;
           };
 
           
@@ -100,11 +90,10 @@
             # Allow unfree packages
             {
               nixpkgs.config.allowUnfree = true;
-            }
-
-            # Inject pkgs-stable into module args
-            {
-              _module.args.pkgs-stable = pkgs-stable-import;
+              # rider is marked insecure in 26.11 (CVE-2026-111497, CVE-2026-114938)
+              nixpkgs.config.permittedInsecurePackages = [
+                "rider-2026.2.4"
+              ];
             }
           ] ++ extraModules;
         };

@@ -75,6 +75,9 @@
   boot.loader.grub.enable = true;
   boot.loader.grub.device = "/dev/sda";
 
+  # Keep current ZFS root import behavior (26.11 changes the default to false)
+  boot.zfs.forceImportRoot = true;
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
