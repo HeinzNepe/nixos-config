@@ -125,6 +125,7 @@
         
         core-tv = mkNixOSConfig "x86_64-linux" ./hosts/core-tv/configuration.nix [];
 
+        core-mini = mkNixOSConfig "x86_64-linux" ./hosts/core-mini/configuration.nix [];
 
         # Jukebox laptop configuration
         jukebox = mkNixOSConfig "x86_64-linux" ./hosts/jukebox/configuration.nix [];
