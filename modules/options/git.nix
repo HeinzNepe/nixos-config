@@ -28,6 +28,11 @@
       user.name = "Henrik Xavier Nepstad";
       user.email = "github@topheinz.com";
 
+      # Gitea credentials via tea CLI
+      credential."https://git.nepstad.it" = {
+        helper = "!tea logins helper";
+      };
+
       # Allow for SSH signing
       #gpg.format = "ssh";
       #user.signingkey = "~/.ssh/GitHub-SigningKey.pub";
